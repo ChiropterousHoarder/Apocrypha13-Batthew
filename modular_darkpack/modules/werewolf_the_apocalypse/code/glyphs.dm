@@ -11,7 +11,7 @@
 	if(!isopenturf(target) || isgroundlessturf(target))
 		return NONE
 
-	if(!user.has_language(/datum/language/garou_tongue, UNDERSTOOD_LANGUAGE))
+	if(!user.has_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE))
 		return NONE
 
 	if(!GLOB.glyph_list.len)
@@ -57,7 +57,7 @@
 
 /obj/effect/decal/garou_glyph/examine(mob/user)
 	. = ..()
-	if(user.has_language(/datum/language/garou_tongue, UNDERSTOOD_LANGUAGE))
+	if(user.has_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE))
 		. += "<b>Name:</b> [garou_name]\n"
 		. += "<b>Description:</b> [garou_desc]\n"
 
