@@ -239,7 +239,7 @@
 		return
 	RegisterSignal(rider, COMSIG_MOVE_INTENT_TOGGLED, PROC_REF(toggle_move_delay))
 	if(rider.move_intent == MOVE_INTENT_WALK)
-		vehicle_move_delay += 0.6
+		vehicle_move_delay += 1.2 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 
 /datum/component/riding/vehicle/scooter/skateboard/handle_unbuckle(mob/living/rider)
 	. = ..()
@@ -247,17 +247,17 @@
 		return
 	UnregisterSignal(rider, COMSIG_MOVE_INTENT_TOGGLED)
 	if(rider.move_intent == MOVE_INTENT_WALK)
-		vehicle_move_delay -= 0.6
+		vehicle_move_delay -= 1.2 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 
 /datum/component/riding/vehicle/scooter/skateboard/proc/toggle_move_delay(mob/living/rider)
 	SIGNAL_HANDLER
 	if(rider.move_intent == MOVE_INTENT_WALK)
-		vehicle_move_delay += 0.6
+		vehicle_move_delay += 1.2 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 	else
-		vehicle_move_delay -= 0.6
+		vehicle_move_delay -= 1.2 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 
 /datum/component/riding/vehicle/scooter/skateboard/pro
-	vehicle_move_delay = 1
+	vehicle_move_delay = 1.1 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 
 ///This one lets the rider ignore gravity, move in zero g and son on, but only on ground turfs or at most one z-level above them.
 /datum/component/riding/vehicle/scooter/skateboard/hover
@@ -339,7 +339,7 @@
 	vehicle_move_delay += 1
 
 /datum/component/riding/vehicle/scooter/skateboard/wheelys
-	vehicle_move_delay = 0
+	vehicle_move_delay = 1.4 // APOC EDIT CHANGE - (#129 Skate Shop Vehicle Nerfs)
 	can_slow_down = FALSE
 
 /datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates
@@ -444,6 +444,14 @@
 	vehicle_move_delay = 0
 	ride_check_flags = RIDER_NEEDS_ARMS
 
+/datum/component/riding/vehicle/wheelchair/get_rider_offsets_and_layers(pass_index, mob/offsetter)
+	return list(
+		TEXT_NORTH = list(0, 2),
+		TEXT_SOUTH = list(0, 2),
+		TEXT_EAST =  list(0, 2),
+		TEXT_WEST =  list(0, 2),
+	)
+
 /datum/component/riding/vehicle/wheelchair/get_parent_offsets_and_layers()
 	return list(
 		TEXT_NORTH = list(0, 0),
@@ -454,7 +462,7 @@
 
 /datum/component/riding/vehicle/wheelchair/hand
 	/// Magic number used in calculating the speed of the wheelchair
-	var/delay_multiplier = 6.7
+	var/delay_multiplier = 6.2
 
 /datum/component/riding/vehicle/wheelchair/hand/driver_move(obj/vehicle/vehicle_parent, mob/living/user, direction)
 	vehicle_move_delay = round(CONFIG_GET(number/movedelay/run_delay) * delay_multiplier) / clamp(user.usable_hands, 1, 2)

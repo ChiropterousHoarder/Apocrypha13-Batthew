@@ -12,18 +12,10 @@
 		/datum/job_department/giovanni,
 	)
 
+	tgui_icon = FA_ICON_MONEY_CHECK_DOLLAR
+
 	exp_required_type_department = EXP_TYPE_GIOVANNI
 	exp_requirements = EXP_REQ_HEAD
-
-	known_contacts = list(
-		JOB_LA_FAMIGLIA,
-		JOB_LA_SQUADRA,
-		JOB_PRINCE,
-		JOB_SENESCHAL,
-		JOB_SHERIFF,
-		JOB_BARON,
-		JOB_EMISSARY
-	)
 
 	description = "Pure blood runs through your veins and, with it, old power. Throughout your long life you have learnt to hold onto two things and never let go: money, and family."
 	minimum_masquerade = 0

@@ -12,6 +12,8 @@
 		/datum/job_department/sabbat,
 	)
 
+	tgui_icon = FA_ICON_CROSS
+
 	exp_requirements = EXP_REQ_HEAD
 	exp_required_type_department = EXP_TYPE_SABBAT
 
@@ -19,11 +21,6 @@
 	minimum_masquerade = 0
 	display_order = JOB_DISPLAY_ORDER_SABBATDUCTUS
 	whitelisted = TRUE
-
-	known_contacts = list(
-		JOB_SABBAT_PACK,
-		JOB_SABBAT_PRIEST
-	)
 
 /datum/antagonist/sabbatist/ductus
 	antag_hud_name = "ductus"
@@ -34,9 +31,11 @@
 	l_pocket = /obj/item/smartphone/sabbat_ductus
 	r_pocket = /obj/item/vamp/keys/sabbat
 	uses_default_clan_clothes = TRUE
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
 
+/*// APOC EDIT REMOVAL START
 /datum/outfit/job/vampire/sabbatductus/pre_equip(mob/living/carbon/human/H)
 	. = ..()
 	if(H.mind)
 		H.mind.add_antag_datum(/datum/antagonist/sabbatist/ductus)
+*/ // APOC EDIT REMOVAL END

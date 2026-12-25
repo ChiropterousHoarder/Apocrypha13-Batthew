@@ -7,7 +7,7 @@
 /obj/effect/landmark/start/darkpack
 	name = "generic darkpack start"
 	desc = "Var-edit me if you're an idiot who doesn't like making subtypes!"
-	icon = 'modular_darkpack/modules/jobs/icons/landmarks.dmi'
+	icon = 'modular_zapoc/modules/jobs/icons/landmarks.dmi' // APOC EDIT CHANGE
 
 /* Anarchs */
 /obj/effect/landmark/start/darkpack/anarch
@@ -127,8 +127,10 @@ JOB_START_HELPER(pentex/employee, JOB_PENTEX_EMPLOYEE)
 	name = "generic voivodate start"
 
 JOB_START_HELPER(voivode/voivode, JOB_VOIVODE)
+JOB_START_HELPER(voivode/bogatyr_captain, JOB_BOGATYR_CAPTAIN) // APOC EDIT ADD - JOBS - (Voivode)
 JOB_START_HELPER(voivode/bogatyr, JOB_BOGATYR)
 JOB_START_HELPER(voivode/zadruga, JOB_ZADRUGA)
+JOB_START_HELPER(voivode/voivodate_citizen, JOB_VOIVODATE_CITIZEN) // APOC EDIT ADD - JOBS - (Voivode)
 
 /* Society of Leopold */
 /obj/effect/landmark/start/darkpack/society_of_leopold
@@ -138,5 +140,15 @@ JOB_START_HELPER(society_of_leopold/abbe, JOB_ABBE)
 JOB_START_HELPER(society_of_leopold/condittieri, JOB_CONDOTTIERI)
 JOB_START_HELPER(society_of_leopold/inquisitor, JOB_INQUISITOR)
 JOB_START_HELPER(society_of_leopold/novice, JOB_NOVICE)
+
+// APOC EDIT ADD START - JOBS - Ocean 76
+/* Ocean 76ers */
+/obj/effect/landmark/start/darkpack/ocean
+	name = "generic gang member start"
+	icon = 'modular_zapoc/modules/jobs/icons/landmarks.dmi'
+
+JOB_START_HELPER(ocean/boss, JOB_OCEAN_76_BOSS)
+JOB_START_HELPER(ocean/ganger, JOB_OCEAN_76_GANGER)
+// APOC EDIT ADD END
 
 #undef JOB_START_HELPER

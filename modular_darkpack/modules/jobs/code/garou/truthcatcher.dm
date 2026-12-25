@@ -23,12 +23,7 @@
 		/datum/job_department/gaia,
 	)
 
-	known_contacts = list(
-		JOB_GAROU_COUNCIL,
-		JOB_GAROU_WARDER,
-		JOB_GAROU_WYRMFOE,
-		JOB_GAROU_GUARDIAN
-	)
+	tgui_icon = FA_ICON_DOG
 
 /datum/outfit/job/vampire/truthcatcher
 	name = JOB_GAROU_TRUTHCATCHER
@@ -40,5 +35,6 @@
 	gloves = /obj/item/clothing/gloves/vampire/work
 	shoes = /obj/item/clothing/shoes/vampire/jackboots/work
 	l_pocket = /obj/item/smartphone/garou_truthcatcher
+	r_pocket = /obj/item/vamp/keys/nps // APOC EDIT CHANGE
 	backpack_contents = list(/obj/item/phone_book=1, /obj/item/veil_contract, /obj/item/card/credit/rich=1)
 

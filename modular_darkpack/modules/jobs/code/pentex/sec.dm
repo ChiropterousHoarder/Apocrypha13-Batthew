@@ -23,14 +23,7 @@
 		/datum/job_department/pentex,
 	)
 
-	known_contacts = list(
-		JOB_PENTEX_LEAD,
-		JOB_PENTEX_EXEC,
-		JOB_PENTEX_AFFAIRS,
-		JOB_PENTEX_SEC_CHIEF,
-		JOB_PENTEX_EMPLOYEE,
-		JOB_PENTEX_SEC
-	)
+	tgui_icon = FA_ICON_SHIELD_VIRUS
 
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SEC
@@ -41,7 +34,7 @@
 	name = JOB_PENTEX_SEC
 	jobtype = /datum/job/vampire/pentex_sec
 
-//	ears = /obj/item/p25radio
+	ears = /obj/item/radio/headset/darkpack
 	id = /obj/item/card/pentex/sec
 	uniform =  /obj/item/clothing/under/vampire/pentex_shortsleeve
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
@@ -50,4 +43,4 @@
 	belt = /obj/item/storage/belt/holster/detective/darkpack/endron
 	l_pocket = /obj/item/smartphone/endron_security
 	r_pocket = /obj/item/vamp/keys/pentex
-	backpack_contents = list(/obj/item/phone_book=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/phone_book=1, /obj/item/card/credit=1, /obj/item/clothing/mask/gas/darkpack/military/pentex=1)

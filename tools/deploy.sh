@@ -18,7 +18,6 @@ mkdir -p \
     $1/sound/runtime \
     $1/strings \
     $1/tgui/public \
-    $1/tgui/packages/tgfont/dist
 
 if [ -d ".git" ]; then
   mkdir -p $1/.git/logs
@@ -31,6 +30,13 @@ mkdir -p \
 find modular_darkpack/ -name \*.dmi -exec cp --parents {} $1 \;
 # DARKPACK EDIT ADD END
 
+# APOC EDIT ADDITION START - Get all the .dmis from modular_zapoc
+mkdir -p \
+		$1/modular_zapoc \
+
+find modular_zapoc/ -name \*.dmi -exec cp --parents {} $1 \;
+# APOC EDIT ADDITION END
+
 cp tgstation.dmb tgstation.rsc $1/
 cp -r _maps/* $1/_maps/
 cp -r build/behavior_trees/* $1/build/behavior_trees/
@@ -39,7 +45,6 @@ cp -r icons/* $1/icons/
 cp -r sound/runtime/* $1/sound/runtime/
 cp -r strings/* $1/strings/
 cp -r tgui/public/* $1/tgui/public/
-cp -r tgui/packages/tgfont/dist/* $1/tgui/packages/tgfont/dist/
 
 #remove .dm files from _maps
 

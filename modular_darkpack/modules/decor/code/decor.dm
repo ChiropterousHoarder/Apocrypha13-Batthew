@@ -44,21 +44,22 @@
 	pixel_w = -32
 	layer = SPACEVINE_LAYER
 	anchored = TRUE
-	density = TRUE
+	density = FALSE // APOC EDIT CHANGE
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
+	flourescent = FALSE // I dont think they are.
 
 /obj/machinery/light/floor/lamppost/Initialize(mapload)
 	. = ..()
-	var/area/vtm/my_area = get_area(src)
-	if(check_holidays(FESTIVE_SEASON))
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
 	update_appearance()
 
 // note - change this when we get more robust lamppost sprites - for now we only have one for each lamppost type
 /obj/machinery/light/floor/lamppost/update_icon_state()
 	.=..()
 	icon_state = initial(icon_state)
+	if(check_holidays(FESTIVE_SEASON))
+		var/area/my_area = get_area(src)
+		if(istype(my_area) && my_area.outdoors && icon_exists(icon, "[icon_state]-snow"))
+			icon_state = "[icon_state]-snow"
 
 /obj/machinery/light/floor/lamppost/one
 	icon_state = "one"
@@ -195,7 +196,7 @@
 	layer = ABOVE_ALL_MOB_LAYER
 	anchored = TRUE
 	var/datum/looping_sound/slow_drip/looping_drips
-	var/drip_chance = 5
+	var/drip_chance = 1
 
 /obj/structure/vampipe/Initialize(mapload)
 	. = ..()

@@ -79,6 +79,10 @@ SUBSYSTEM_DEF(ticker)
 	var/atom/movable/screen/reboot_timer/reboot_hud
 	/// ID of round reboot timer, if it exists
 	var/reboot_timer = null
+	/// Assoc list of ckey to list of jobs to what priority they are ready for
+	var/list/ready_jobs = list()
+	/// Formatted version of the ready jobs for display to the players
+	var/list/reported_jobs = list()
 
 /datum/controller/subsystem/ticker/Initialize()
 	var/list/provisional_title_music = flist("[global.config.directory]/title_music/sounds/")
@@ -134,8 +138,11 @@ SUBSYSTEM_DEF(ticker)
 				window_flash(C, ignorepref = TRUE) //let them know lobby has opened up.
 			to_chat(world, span_notice("<b>Welcome to [station_name()]!</b>"))
 			for(var/channel_tag in CONFIG_GET(str_list/channel_announce_new_game))
-				send2chat(new /datum/tgs_message_content("New round starting on [SSmapping.current_map.map_name]!"), channel_tag)
-
+				if(SSticker.GetTimeLeft() == -10) // APOC EDIT CHANGE START - DISCORD
+					send2chat(new /datum/tgs_message_content("New round delayed. Thanks for playing [CONFIG_GET(string/servername)]"), channel_tag) // APOC EDIT CHANGE
+				else
+					send2chat(new /datum/tgs_message_content("<@&1474327242510303336> New round starting on [station_name()]!"), channel_tag)
+				// APOC EDIT CHANGE END
 			current_state = GAME_STATE_PREGAME
 			SEND_SIGNAL(src, COMSIG_TICKER_ENTER_PREGAME)
 			fire()
@@ -149,6 +156,21 @@ SUBSYSTEM_DEF(ticker)
 					++totalPlayersReady
 					if(player.client?.holder)
 						++total_admins_ready
+
+			// APOC EDIT ADD START - (delay if no admins)
+			if(CONFIG_GET(number/delay_if_no_admins))
+				if(timeLeft <= 600 && timeLeft > -1)
+					var/important_admins_on = 0
+					for(var/client/online_admin as anything in GLOB.admins)
+						if(online_admin.is_afk() || !check_rights_for(online_admin, R_BAN))
+							continue
+						important_admins_on++
+					if(important_admins_on < CONFIG_GET(number/delay_if_no_admins))
+						SetTimeLeft(-1)
+						start_immediately = FALSE
+						to_chat(world, span_infoplain("<b>The game start has been delayed due to not enough important admins connected.</b>"), confidential = TRUE)
+						return
+			// APOC EDIT ADD END
 
 			if(start_immediately)
 				timeLeft = 0
@@ -494,11 +516,6 @@ SUBSYSTEM_DEF(ticker)
 
 
 /datum/controller/subsystem/ticker/proc/equip_characters()
-	GLOB.security_officer_distribution = decide_security_officer_departments(
-		shuffle(GLOB.new_player_list),
-		shuffle(GLOB.available_depts),
-	)
-
 	var/captainless = TRUE
 
 	var/highest_rank = length(SSjob.chain_of_command) + 1
@@ -567,32 +584,6 @@ SUBSYSTEM_DEF(ticker)
 			if(new_player_human)
 				to_chat(new_player_mob, span_notice("Captainship not forced on anyone."))
 			CHECK_TICK
-
-
-/datum/controller/subsystem/ticker/proc/decide_security_officer_departments(
-	list/new_players,
-	list/departments,
-)
-	var/list/officer_mobs = list()
-	var/list/officer_preferences = list()
-
-	for (var/mob/dead/new_player/new_player_mob as anything in new_players)
-		var/mob/living/carbon/human/character = new_player_mob.new_character
-		if (istype(character) && is_security_officer_job(character.mind?.assigned_role))
-			officer_mobs += character
-
-			var/datum/client_interface/client = GET_CLIENT(new_player_mob)
-			var/preference = client?.prefs?.read_preference(/datum/preference/choiced/security_department)
-			officer_preferences += preference
-
-	var/distribution = get_officer_departments(officer_preferences, departments)
-
-	var/list/output = list()
-
-	for (var/index in 1 to officer_mobs.len)
-		output[REF(officer_mobs[index])] = distribution[index]
-
-	return output
 
 /datum/controller/subsystem/ticker/proc/transfer_characters()
 	var/list/livings = list()
@@ -896,6 +887,28 @@ SUBSYSTEM_DEF(ticker)
 	if(override)
 		for(var/mob/dead/new_player/new_player as anything in GLOB.new_player_list)
 			new_player?.client.playtitlemusic()
+
+/datum/controller/subsystem/ticker/proc/update_aggregate_ready_report()
+	var/list/job_to_score = list()
+	for(var/ckey, job_info in SSticker.ready_jobs)
+		for(var/job_title, priority in job_info)
+			job_to_score[job_title] += (priority == JP_HIGH ? 1 : priority == JP_MEDIUM ? 0.5 : 0.125)
+
+	reported_jobs.Cut()
+	for(var/job_title, score in job_to_score)
+		// only one or two people have the job on "low", so the chance of it showing up is, well, low.
+		// low enough that we'll just skip reporting it entirely, to avoid useless spam.
+		if(score < 0.5)
+			continue
+
+		var/datum/job/job_datum = SSjob.get_job(job_title)
+		// can happen from removed jobs
+		if(isnull(job_datum))
+			continue
+
+		reported_jobs[job_datum] = vector(floor(score * 0.5), ceil(score))
+
+	sortTim(reported_jobs, GLOBAL_PROC_REF(cmp_job_display_with_departments_asc))
 
 #undef ROUND_START_MUSIC_LIST
 #undef SS_TICKER_TRAIT
