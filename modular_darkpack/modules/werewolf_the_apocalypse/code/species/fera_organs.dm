@@ -77,8 +77,8 @@
 
 /obj/item/organ/tongue/fera
 	name = "exotic tongue"
-	languages_native = list(/datum/language/high_tongue, /datum/language/primal_tongue)
+	languages_native = list(FERA_LANGUAGES)
 
 // Garou tongues can speak all default + high tongue
 /obj/item/organ/tongue/fera/get_possible_languages()
-	return ..() + list(/datum/language/high_tongue, /datum/language/primal_tongue)
+	return ..() + list(FERA_LANGUAGES)
