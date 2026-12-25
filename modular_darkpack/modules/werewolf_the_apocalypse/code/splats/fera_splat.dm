@@ -314,6 +314,59 @@
 	. = ..()
 	remove_power(/datum/action/cooldown/power/gift/eye_drink)
 
+/datum/splat/werewolf/shifter/camazotz
+	name = "Camazotz"
+	id = SPLAT_CAMAZOTZ
+	splat_traits = list(
+		TRAIT_POSSIBLE_WYRM,
+		TRAIT_FERA_FORMS,
+		TRAIT_FERA_FUR,
+		TRAIT_FERA_RENOWN,
+		TRAIT_FERA_FLIGHT,
+		TRAIT_FRENETIC_AURA,
+	)
+	transformation_list = list(
+		/datum/species/human/shifter/homid,
+		/datum/species/human/shifter/bestial,
+		/datum/species/human/shifter/war,
+		/datum/species/human/shifter/feral,
+		/datum/species/human/shifter/swarm
+	)
+	transformation_stats = list(
+		SPECIES_FERA_BESTIAL = list(
+			STAT_DEXTERITY = 2,
+			STAT_PERCEPTION = 2,
+			STAT_MANIPULATION = -1,
+			STAT_APPEARANCE = -1
+		),
+		SPECIES_FERA_WAR = list(
+			STAT_STRENGTH = 1,
+			STAT_STAMINA = 1,
+			STAT_DEXTERITY = 2,
+			STAT_MANIPULATION = -3,
+			STAT_PERCEPTION = 3,
+		),
+		SPECIES_FERA_FERAL = list(
+			STAT_STRENGTH = -1,
+			STAT_DEXTERITY = 2,
+			STAT_MANIPULATION = -3,
+			STAT_PERCEPTION = 3,
+		)
+	)
+	transformation_stat_clamps = list(
+		SPECIES_FERA_WAR = list(
+			STAT_APPEARANCE = 0
+		),
+	)
+	transform_sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corax_transform.ogg'
+	mob_icons = list(
+		SPECIES_FERA_WAR = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/corax_forms/crinos.dmi',
+		SPECIES_FERA_FERAL = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/corax_forms/corvid.dmi'
+	)
+	transform_hud_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/hud_transforms_corax.dmi'
+	mimmicing_animal = /mob/living/basic/corvid/raven
+
+	warcry_emote = "screech"
 
 /mob/living/carbon/human/splat/kinfolk
 	auto_splats = list(/datum/splat/werewolf/kinfolk)
@@ -323,3 +376,6 @@
 
 /mob/living/carbon/human/splat/corax
 	auto_splats = list(/datum/splat/werewolf/shifter/corax)
+
+/mob/living/carbon/human/splat/camazotz
+	auto_splats = list(/datum/splat/werewolf/shifter/camazotz)
