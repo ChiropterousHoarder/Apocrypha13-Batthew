@@ -21,7 +21,6 @@
 	name = "Fera"
 	plural_form = "Fera"
 	id = SPECIES_FERA
-	species_language_holder = /datum/language_holder/garou
 	var/mob_pixel_w
 	var/mob_pixel_z
 	/// If declared will override the mob size.
@@ -217,7 +216,6 @@
 	name = "bestial form"
 	id = SPECIES_FERA_BESTIAL
 	shift_difficulty = 7
-	species_language_holder = /datum/language_holder/garou
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/glabro.dmi'
 	veil_breaching_form = TRUE
 	bodypart_overrides = list(
@@ -280,7 +278,6 @@
 	veil_breaching_form = TRUE
 
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
-	species_language_holder = /datum/language_holder/crinos
 	mutanttongue = /obj/item/organ/tongue/fera
 	bodypart_overrides = list(
 		BODY_ZONE_L_ARM = /obj/item/bodypart/arm/left/fera/aggravated/warform,
@@ -321,7 +318,6 @@
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera
 	mutanttongue = /obj/item/organ/tongue/fera/beast // Beast cannot speak human languages
-	species_language_holder = /datum/language_holder/primal
 	bodypart_overrides = list(
 		BODY_ZONE_L_ARM = /obj/item/bodypart/arm/left/fera/aggravated,
 		BODY_ZONE_R_ARM = /obj/item/bodypart/arm/right/fera/aggravated,
@@ -361,7 +357,6 @@
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera
 	mutanttongue = /obj/item/organ/tongue/fera/beast // Beast cannot speak human languages
-	species_language_holder = /datum/language_holder/primal
 	bodypart_overrides = list(
 		BODY_ZONE_L_ARM = /obj/item/bodypart/arm/left/fera,
 		BODY_ZONE_R_ARM = /obj/item/bodypart/arm/right/fera,

@@ -84,17 +84,6 @@
 
 	// incompatible_splats = list(/datum/splat/werewolf/shifter) // TODO: Becoming a shifter should get rid of your kinfolk splat
 
-/datum/splat/werewolf/kinfolk/on_gain() //Currently just for granting language High Tongue that Kinfolk can learn.
-	. = ..()
-	owner.grant_language(/datum/language/high_tongue, SPOKEN_LANGUAGE, LANGUAGE_SPLAT) //Separated because Spoken and Hearing Components are separated
-	owner.grant_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE, LANGUAGE_SPLAT)
-
-/datum/splat/werewolf/kinfolk/on_lose_or_destroy()
-	. = ..()
-	if(!QDELING(owner))
-		owner.remove_language(/datum/language/high_tongue, SPOKEN_LANGUAGE, LANGUAGE_SPLAT) //Separated because Spoken and Hearing Components are separated
-		owner.remove_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE, LANGUAGE_SPLAT)
-
 /datum/splat/werewolf/shifter
 	abstract_type = /datum/splat/werewolf/shifter
 	splat_traits = list(
@@ -143,6 +132,23 @@
 	var/warcry_emote = "howl"
 	/// Items stashed by Rite of Talisman Dedication while in a form that cannot equip items, as weakref(item) = slot
 	var/list/dedicated_items
+	/// The type of primal tongue we are given on gain
+	var/language_breed_primal
+
+/datum/splat/werewolf/shifter/on_gain()
+	. = ..()
+	owner.grant_language(/datum/language/high_tongue, SPOKEN_LANGUAGE, LANGUAGE_SPLAT) //Separated because Spoken and Hearing Components are separated
+	owner.grant_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE, LANGUAGE_SPLAT)
+
+	if(language_breed_primal)
+		owner.grant_language(language_breed_primal, SPOKEN_LANGUAGE, LANGUAGE_SPLAT)
+		owner.grant_language(language_breed_primal, UNDERSTOOD_LANGUAGE, LANGUAGE_SPLAT)
+
+/datum/splat/werewolf/shifter/on_lose_or_destroy()
+	. = ..()
+	if(!QDELING(owner))
+		owner.remove_language(/datum/language/high_tongue, SPOKEN_LANGUAGE, LANGUAGE_SPLAT) //Separated because Spoken and Hearing Components are separated
+		owner.remove_language(/datum/language/high_tongue, UNDERSTOOD_LANGUAGE, LANGUAGE_SPLAT)
 
 /datum/splat/werewolf/shifter/on_gain()
 	. = ..()
@@ -221,6 +227,7 @@
 /datum/splat/werewolf/shifter/garou
 	name = "Garou"
 	id = SPLAT_GAROU
+	language_breed_primal = /datum/language/primal_garou
 	transformation_list = list(
 		/datum/species/human/shifter/homid,
 		/datum/species/human/shifter/bestial,
@@ -264,6 +271,7 @@
 /datum/splat/werewolf/shifter/corax
 	name = "Corax"
 	id = SPLAT_CORAX
+	language_breed_primal = /datum/language/primal_corax
 	splat_traits = list(
 		TRAIT_POSSIBLE_WYRM,
 		TRAIT_FERA_FORMS,

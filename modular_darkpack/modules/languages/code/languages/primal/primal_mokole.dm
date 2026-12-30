@@ -2,9 +2,9 @@
 	name = "Primal Tongue"
 	desc = "A language inherently known to all Garou breeds at birth, able to be spoken only in Lupus, Crinos and Hispo forms."
 	key = "null"
-	flags = LANGUAGE_TONGUELESS_SPEECH | LANGUAGE_HIDE_ICON_IF_NOT_UNDERSTOOD
+	flags = LANGUAGE_HIDE_ICON_IF_NOT_UNDERSTOOD
 	space_chance = 40
-	syllables = list (
+	syllables = list(
 		"gra", "grr", "gru", "gha", "sha", "zho", "yip", "whu", "zar", "ruk",
 		"kra", "hya", "tza", "ska", "yrr", "fru", "thra", "hwo", "vra", "snar",
 		"kru", "pha", "gha", "hro", "tzo", "wha", "brak", "thru", "chur", "dra",
@@ -16,15 +16,15 @@
 	default_priority = 90
 
 	mutual_understanding = list(
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/
-		/datum/language/primal_
+		/datum/language/primal_corax = 70,
+		/datum/language/primal_rokea = 60,
+		/datum/language/primal_kitsune = 30,
+		/datum/language/primal_garou = 25,
+		/datum/language/primal_nuwisha = 25,
+		/datum/language/primal_bastet = 25,
+		/datum/language/primal_gurahl = 25,
+		/datum/language/primal_ratkin = 25,
+		/datum/language/primal_camazotz = 25,
+		/datum/language/primal_ananasi = 15,
+		/datum/language/primal_samsa = 15,
 	)

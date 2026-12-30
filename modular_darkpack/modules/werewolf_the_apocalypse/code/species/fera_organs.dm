@@ -95,16 +95,16 @@
 
 /obj/item/organ/tongue/fera
 	name = "exotic tongue"
-	languages_native = list(FERA_LANGUAGES)
+	languages_native = FERA_LANGUAGES
 	disliked_foodtypes = GROSS | CLOTH | BUGS
 	toxic_foodtypes = TOXIC | CHOCOLATE
 
 // Garou tongues can speak all default + high tongue
 /obj/item/organ/tongue/fera/get_possible_languages()
-	return ..() + list(FERA_LANGUAGES)
+	return ..() + FERA_LANGUAGES
 
 // Stop Lupus and Hispo speaking human languages
 /obj/item/organ/tongue/fera/beast
 
 /obj/item/organ/tongue/fera/beast/get_possible_languages()
-	return list(FERA_LANGUAGES)
+	return FERA_LANGUAGES

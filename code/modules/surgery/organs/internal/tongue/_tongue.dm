@@ -103,7 +103,6 @@
 			/datum/language/terrum,
 			/datum/language/nekomimetic,
 			/datum/language/high_tongue,
-			/datum/language/primal_tongue,
 		)
 		for(var/datum/language/lang as anything in subtypesof(/datum/language))
 			if(lang.restricted)

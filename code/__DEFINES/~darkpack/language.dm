@@ -15,6 +15,6 @@
 	/datum/language/primal_ratkin, \
 	/datum/language/primal_corax, \
 	/datum/language/primal_rokea, \
-	/datum/language/primal_mokele, \
+	/datum/language/primal_mokole, \
 	/datum/language/primal_ananasi, \
 	)

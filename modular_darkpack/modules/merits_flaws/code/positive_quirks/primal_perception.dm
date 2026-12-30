@@ -1,3 +1,4 @@
+/*
 /datum/quirk/darkpack/primal_perception
 	name = "Primal Perception"
 	desc = {"The time spent around your shifting kin has not gone without merit.
@@ -19,3 +20,4 @@
 
 /datum/quirk/darkpack/primal_perception/remove()
 	quirk_holder.remove_language(/datum/language/primal_tongue, UNDERSTOOD_LANGUAGE, type)
+*/
