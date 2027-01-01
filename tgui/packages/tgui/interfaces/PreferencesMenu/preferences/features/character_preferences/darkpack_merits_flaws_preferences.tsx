@@ -40,3 +40,9 @@ export const vampire_artifact_merit: FeatureChoiced = {
   description: 'Choice of artifact.',
   component: FeatureDropdownInput,
 };
+
+export const taught_high_tongue: FeatureChoiced = {
+  name: 'Taught High Tongue',
+  description: 'The level of fluency of this character.',
+  component: FeatureDropdownInput,
+};
