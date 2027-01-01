@@ -1,12 +1,14 @@
 /datum/quirk/darkpack/taught_high_tongue
 	name = "Taught High Tongue"
-	desc = "WASD."
+	desc = {"Your kinfolk, either through picking it up on their own, or particular care having been taken by
+			their fera kin to ensure they are well prepared to live in their world, has attained some degree of fluency
+			in High Tongue."}
 	ttrpg_sources = list(/datum/source_book/homebrew = WE_MADE_IT_UP)
 	value = 0
-	gain_text = span_notice("WASD.")
-	lose_text = span_notice("WASD.")
+	gain_text = span_notice("The animalistic language of shapeshifters becomes clearer to you.")
+	lose_text = span_notice("The animalistic language of shapeshifters becomes indiscernable.")
 	icon = FA_ICON_EAR_LISTEN
-	failure_message = "WASD."
+	failure_message = "The animalistic language of shapeshifters is indiscernable."
 	allowed_splats = list(SPLAT_KINFOLK)
 	var/fluency
 
