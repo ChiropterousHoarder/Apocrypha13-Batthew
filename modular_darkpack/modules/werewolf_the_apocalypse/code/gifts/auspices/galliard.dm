@@ -3,16 +3,17 @@
 	desc = "The werewolf with this Gift may communicate with any animals from fish to mammals."
 	button_icon_state = "beast_speech"
 	rank = 1
-	rage_cost = 1
-	//gnosis_cost = 1
 
-// Extreamly TTRPG innacurate.
-/datum/action/cooldown/power/gift/beast_speech/Activate(atom/target)
+	//Effect is permanent
+/datum/action/cooldown/power/gift/beast_speech/Grant(mob/granted_to)
 	. = ..()
+	for(var/datum/language/primal_language as anything in FERA_LANGUAGES)
+		granted_to.grant_language(primal_language, ALL, type)
 
-	var/mob/living/carbon/human/human_owner = astype(owner)
-	playsound(owner, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/gifts/wolves.ogg', 75, FALSE)
-	human_owner?.add_beastmaster_minion(/mob/living/basic/pet/dog/wolf/summoned)
+/datum/action/cooldown/power/gift/beast_speech/Remove(mob/removed_from)
+	. = ..()
+	for(var/datum/language/primal_language as anything in FERA_LANGUAGES)
+		removed_from.remove_language(primal_language, ALL, type)
 
 
 /datum/action/cooldown/power/gift/call_of_the_wyld
